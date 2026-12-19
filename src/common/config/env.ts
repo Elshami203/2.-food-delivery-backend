@@ -10,6 +10,8 @@ const schema = z.object({
     DB_PASSWORD: z.string(),
     DB_NAME: z.string(),
     DB_POOL_MAX: z.string().default('10'),
+    DB_MIGRATION_DIRECTORY : z.string().default('./src/migrations'),
+    DB_MIGRATION_EXTENSION : z.string().default('.ts')
 
 })
 
@@ -23,6 +25,8 @@ export const env = {
         user : parse.DB_USER,
         password : parse.DB_PASSWORD,
         name : parse.DB_NAME,
-        poolMax : Number(parse.DB_POOL_MAX)
+        poolMax : Number(parse.DB_POOL_MAX),
+        migrationDirectory : parse.DB_MIGRATION_DIRECTORY,
+        migrationExtension : parse.DB_MIGRATION_EXTENSION
     }
 }

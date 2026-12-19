@@ -1,6 +1,6 @@
 import {Knex} from "knex";
 import {env} from "../config/env.js";
-import knex from "knex";
+
 const config: Knex.Config = {
     client: "pg",
     connection: {
@@ -14,13 +14,10 @@ const config: Knex.Config = {
         max: env.db.poolMax,
     },
     migrations : {
-        directory : "./src/migrations",
-        extension : "ts",
+        directory : env.db.migrationDirectory,
+        extension : env.db.migrationExtension,
     }
 
 }
 
-export const db = knex(config);
-export async function pingDB(){
-    await db.raw("SELECT 1");
-}
+export default config;
