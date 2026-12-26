@@ -1,6 +1,7 @@
 import {config} from 'dotenv';
+import path from 'node:path';
 import {z} from 'zod';
-config();
+config({path : path.resolve(__dirname, '../../../.env')});
 
 const schema = z.object({
     PORT: z.string().default('3000'),
@@ -10,8 +11,8 @@ const schema = z.object({
     DB_PASSWORD: z.string(),
     DB_NAME: z.string(),
     DB_POOL_MAX: z.string().default('10'),
-    DB_MIGRATION_DIRECTORY : z.string().default('./src/migrations'),
-    DB_MIGRATION_EXTENSION : z.string().default('.ts')
+    DB_MIGRATION_DIRECTORY : z.string().default('src/migrations'),
+    DB_MIGRATION_EXTENSION : z.string().default('ts')
 
 })
 
@@ -26,7 +27,7 @@ export const env = {
         password : parse.DB_PASSWORD,
         name : parse.DB_NAME,
         poolMax : Number(parse.DB_POOL_MAX),
-        migrationDirectory : parse.DB_MIGRATION_DIRECTORY,
+        migrationDirectory : path.resolve(__dirname,'../../../',parse.DB_MIGRATION_DIRECTORY),
         migrationExtension : parse.DB_MIGRATION_EXTENSION
     }
 }

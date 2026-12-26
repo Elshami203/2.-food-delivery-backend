@@ -9,7 +9,7 @@
     "strict": true, 
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
+    "forceConsistentCasingInFileNames": false,
     "noImplicitAny": true,
   },
   "include": ["src"]
